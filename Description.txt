@@ -1,0 +1,66 @@
+Name : S Manoj Sai
+Date : 29/10/26
+
+---
+###############################################    Inverted Search     #######################################3
+## 1. Overview
+
+Inverted Search is a command-line project written in C that builds a searchable index over multiple text files. For every unique word it records *which files contain the word* and *how many times it occurs in each file*. A word can then be looked up directly from the index without rescanning every file.
+
+The index is a hash table of linked lists. It can be saved to a file and loaded back later, so the work of indexing does not have to be repeated.
+
+## 2. Objectives
+
+- Index the words of several text files in one pass.
+- Search any word and show the files that contain it, with the count in each file.
+- Save the index to a file and rebuild it later from that file.
+- Validate every input file and avoid processing duplicates.
+
+## 3. Features
+
+| # | Feature | What it does |
+|---|---------|--------------|
+| 1 | File validation | Accepts only existing, non-empty .txt files given as command-line arguments. Invalid and repeated files are reported and skipped. |
+| 2 | Create database | Reads every word of every validated file and builds the index. A file that was already processed is skipped. |
+| 3 | Display database | Prints the contents of a saved database file. |
+| 4 | Search word | Finds the word and shows its bucket index, file count, and each file with its word count. |
+| 5 | Save database | Writes the index to a .txt file. If the file already exists, the user picks overwrite or append. |
+| 6 | Update database | Rebuilds the index in memory from a previously saved database file after checking its format. |
+
+## 4. Data Structure Design
+
+The index uses a hash table with 27 buckets: indexes 0 to 25 for words starting with a to z (upper or lower case), and index 26 for words starting with any other character.
+
+
+Hash table  [0] [1] ... [7] ... [26]
+                         |
+                         v
+                    Main node  (word, file_count)  ->  Main node -> ...
+                         |
+                         v
+                    Sub node   (filename, word_count)  ->  Sub node -> ...
+
+
+| Structure | Purpose | Key fields |
+|-----------|---------|------------|
+| hash_t | One hash bucket | index, main_link |
+| main_node | One unique word | word, file_count, sublink, next_mainlink |
+| sub_node | One file containing that word | filename, word_count, next_sublink |
+| Slist | List of validated input files | file, next |
+| file_node | List of files already indexed, used to skip duplicates | FileName, next |
+
+## 5. Project Structure
+
+| File | Responsibility |
+|------|----------------|
+| main.c | Menu loop, hash table initialisation, calls the other modules |
+| main.h | Structures, macros (SUCCESS, FAILURE, DATA_NOT_FOUND) and function prototypes |
+| validaton.c | Validates the command-line files and builds the Slist |
+| create.c | Builds the index, and checks for already processed files |
+| display.c | Displays a saved database file |
+| search.c | Searches a word in the index |
+| save.c | Saves the index to a file (create, overwrite or append) |
+| update.c | Loads a saved database file back into the index |
+| makefile | Compiles all .c files and links a.out |
+| f1.txt, f2.txt | Sample input files |
+| database.txt | Sample saved database |

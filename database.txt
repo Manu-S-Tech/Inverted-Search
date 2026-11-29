@@ -1,0 +1,9 @@
+#0;are;2;f2.txt;1 f3.txt;1#
+#1;bro;1;f1.txt;1#
+#7;hii;1;f1.txt;1#
+#7;how;1;f3.txt;1#
+#8;is;1;f1.txt;1#
+#12;Manoj;1;f1.txt;1#
+#12;man;1;f3.txt;1#
+#19;this;1;f1.txt;1#
+#24;you;1;f3.txt;1#
